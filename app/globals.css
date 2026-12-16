@@ -1,26 +1,91 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens. One place for every color, so components refer to roles
+ * ("static", "ink-2") instead of raw hex values.
+ *
+ * Series colors (static blue, render orange) were checked with a palette
+ * validator against the navy surface: both pass colorblind separation and 3:1 contrast.
+ * Status colors are RESERVED for HTTP status / domain state, never for series,
+ * and always appear next to a text label.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --page: #0c1726;
+  --surface: #12213a;
+  --hair: #1f3049;
+  --axis: #34496a;
+  --ink: #e8eef7;
+  --ink-2: #8fa3bf;
+  --ink-3: #5f7493;
+
+  --static: #338ced;
+  --render: #e76624;
+
+  --good: #0aac23;
+  --warning: #fbb315;
+  --serious: #f18a59;
+  --critical: #dc3c3d;
+  --neutral: #6f86a6;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-hair: var(--hair);
+  --color-axis: var(--axis);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-static: var(--static);
+  --color-render: var(--render);
+  --color-good: var(--good);
+  --color-warning: var(--warning);
+  --color-serious: var(--serious);
+  --color-critical: var(--critical);
+  --color-neutral: var(--neutral);
+  --font-sans: var(--font-bricolage), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
+  background: var(--page);
+  color: var(--ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Numbers that sit in columns or tick over live should not jiggle. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The wordmark: Bricolage pushed to its narrowest, heaviest cut. */
+.wordmark {
+  font-variation-settings: "wdth" 75, "opsz" 96;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--static);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* The live dot breathes; nothing else on the page animates on its own. */
+@keyframes breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.live-dot {
+  animation: breathe 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot { animation: none; }
+  .lane-track { transition: none !important; }
 }
