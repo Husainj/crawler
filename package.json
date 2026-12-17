@@ -1,27 +1,35 @@
 {
-  "name": "dashboard",
+  "name": "crawlscope",
   "version": "0.1.0",
-  "private": true,
+  "description": "A polite, JS-aware, self-shardable web crawler with a live ops dashboard",
+  "type": "module",
+  "license": "MIT",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "crawl": "tsx src/index.ts",
+    "fixture": "tsx test/fixtureServer.ts",
+    "typecheck": "tsc --noEmit",
+    "dashboard": "npm --prefix dashboard run dev",
+    "screenshot": "tsx scripts/screenshot.ts",
+    "synthetic": "tsx test/syntheticWeb.ts",
+    "bench": "tsx src/index.ts --seeds test/seeds.bench.json --any-domain --no-render --dev-host-suffix .bench.test --max-depth 100 --exit --out data/bench.jsonl",
+    "cluster": "tsx src/cluster.ts",
+    "ring-demo": "tsx scripts/ringDemo.ts",
+    "serve": "tsx src/service.ts",
+    "app": "tsx scripts/app.ts"
   },
   "dependencies": {
-    "next": "16.5.1",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "recharts": "^3.11.3"
+    "cheerio": "^1.2.0",
+    "domhandler": "^5.0.3",
+    "domutils": "^3.2.2",
+    "playwright": "^1.65.2",
+    "robots-parser": "^3.1.2",
+    "undici": "^8.14.1",
+    "ws": "^8.23.2"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.1",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   }
 }
